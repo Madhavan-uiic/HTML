@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Photo Capture System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    
+</head>
+
+
+<body>
+    <!-- LOGIN PAGE -->
+    <div class="particles" id="particles"></div>
+    
+    <div class="login-container" id="loginPage">
+        <h1 class="login-title">Vehicle Photo Capture System</h1>
+        <form class="login-form" id="loginForm">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" placeholder="Enter your username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+    </div>
+
+    <!-- VEHICLE CAPTURE PAGE -->
+    <div class="vehicle-container" id="vehiclePage">
+        <button class="logout-btn"  onclick="logout()">Logout</button><br><br>
+        <h1 class="vehicle-title">🚗 Vehicle Photo Capture</h1>
+    
+        
+
+
+        <div class="input-group">
+            <label>Vehicle Number:</label>
+            <input id="vehicleNumber" type="text" placeholder="Enter vehicle number (e.g. TN01AB1234)">
+        </div>
+
+        <div class="card">
+            <h2>📸 Capture Photos</h2>
+
+            <div class="file-row">
+                <label>Front View</label>
+                <div class="file-input-container">
+                    <input type="file" accept="image/*" onchange="validateAndPreviewImage(event, 'front')">
+                </div>
+                <div class="progress-container" id="front-progress">
+                    <div class="progress-bar" id="front-progress-bar"></div>
+                </div>
+                <div class="message success-message" id="front-success">
+                    <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                    Front photo uploaded successfully!
+                </div>
+                <div class="message error-message" id="front-error">Please upload a vehicle-related image with appropriate filename</div>
+                <div class="preview-container">
+                    <img id="front" class="preview">
+                </div>
+            </div>
+
+            <div class="file-row">
+                <label>Back View</label>
+                <div class="file-input-container">
+                    <input type="file" accept="image/*" onchange="validateAndPreviewImage(event, 'back')">
+                </div>
+                <div class="progress-container" id="back-progress">
+                    <div class="progress-bar" id="back-progress-bar"></div>
+                </div>
+                <div class="message success-message" id="back-success">
+                    <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                    Back photo uploaded successfully!
+                </div>
+                <div class="message error-message" id="back-error">Please upload a vehicle-related image with appropriate filename</div>
+                <div class="preview-container">
+                    <img id="back" class="preview">
+                </div>
+            </div>
+
+            <div class="file-row">
+                <label>Left View</label>
+                <div class="file-input-container">
+                    <input type="file" accept="image/*" onchange="validateAndPreviewImage(event, 'left')">
+                </div>
+                <div class="progress-container" id="left-progress">
+                    <div class="progress-bar" id="left-progress-bar"></div>
+                </div>
+                <div class="message success-message" id="left-success">
+                    <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                    Left photo uploaded successfully!
+                </div>
+                <div class="message error-message" id="left-error">Please upload a vehicle-related image with appropriate filename</div>
+                <div class="preview-container">
+                    <img id="left" class="preview">
+                </div>
+            </div>
+
+            <div class="file-row">
+                <label>Right View</label>
+                <div class="file-input-container">
+                    <input type="file" accept="image/*" onchange="validateAndPreviewImage(event, 'right')">
+                </div>
+                <div class="progress-container" id="right-progress">
+                    <div class="progress-bar" id="right-progress-bar"></div>
+                </div>
+                <div class="message success-message" id="right-success">
+                    <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                    Right photo uploaded successfully!
+                </div>
+                <div class="message error-message" id="right-error">Please upload a vehicle-related image with appropriate filename</div>
+                <div class="preview-container">
+                    <img id="right" class="preview">
+                </div>
+            </div>
+
+            <div class="file-row">
+                <label>Odomeeter</label>
+                <div class="file-input-container">
+                    <input type="file" accept="image/*" onchange="validateAndPreviewImage(event, 'odomeeter')">
+                </div>
+                <div class="progress-container" id="odomeeter-progress">
+                    <div class="progress-bar" id="odomeeter-progress-bar"></div>
+                </div>
+                <div class="message success-message" id="odomeeter-success">
+                    <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                    Odomeeter photo uploaded successfully!
+                </div>
+                <div class="message error-message" id="odomeeter-error">Please upload a vehicle-related image with appropriate filename</div>
+                <div class="preview-container">
+                    <img id="odomeeter" class="preview">
+                </div>
+            </div>
+
+            <div class="file-row">
+                <label>Chassis Number</label>
+                <div class="file-input-container">
+                    <input type="file" accept="image/*" onchange="validateAndPreviewImage(event, 'chassis')">
+                </div>
+                <div class="progress-container" id="chassis-progress">
+                    <div class="progress-bar" id="chassis-progress-bar"></div>
+                </div>
+                <div class="message success-message" id="chassis-success">
+                    <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                    Chassis photo uploaded successfully!
+                </div>
+                <div class="message error-message" id="chassis-error">Please upload a vehicle-related image with appropriate filename</div>
+                <div class="preview-container">
+                    <img id="chassis" class="preview">
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" onclick="generateJPEG()">Download Photo</button>
+         <footer>
+        <div class="footer-content">
+            <p>Vehicle Photo Capture System</p>
+            <p>Developed by <span class="developer-name">@ Farshi B.E</span></p>
+            <p>Professional Automotive Documentation Solution</p>
+        </div>
+        <div class="footer-decoration"></div>
+    </footer>
+    </div>
+
+    
+    <script src="script.js"></script>
+ 
+
+    
+</body>
+</html>
